@@ -9,15 +9,16 @@ Robotic arm control project, including the final non-blocking Arduino Mega firmw
 - **Actuation & PWM:** L298N drivers with custom timers (`20 kHz` on Base/Shoulder via Timers 1 & 4; `31.3 kHz` on Elbow via Timer 2)
 - **Power:** 24 V supply with emergency stop stepped down to 12 V via DC-DC converter
 
+## Joint Limits (Final 3-DOF Firmware)
+In the final version of the robotic arm, the active joints are bounded to **Base: 0°–540°** (multi-turn tracking with software safety cutoff at ±15° margin), **Shoulder: 275°–315°** (gravity-compensated PID control with filtered encoder cutoffs), and **Gripper: 45°–90°** (servo on pin 4, with 90° open and 45° closed presets); the elbow remains mechanically fixed and unpowered in this configuration.
+
 ## Repository Structure
 - `src/robotic-arm/robotic-arm.ino` — Final non-blocking firmware (`TS_MS = 10 ms`) integrating PID control, safety cutoffs, USB/Bluetooth parsers, and telemetry.
 - `app-inventor/RoboticArm.aia` — Exported MIT App Inventor project for wireless slider control.
 - `cad/` — Modified Solid Edge assemblies and parts in `.stp` format.
 - `tools/` — Auxiliary validation scripts and tuning artifacts (`encoder-test/`, `gravity/`, `PID-calculation/`, `tuning.py`, and `pid-optimum-*.json`).
 - `media/` — Electrical diagram, CAD render, app screenshots, and block diagrams.
-
-## Joint Limits (Final 3-DOF Firmware)
-In the final release firmware, the active joints are bounded to **Base: 0°–540°** (multi-turn tracking with software safety cutoff at ±15° margin), **Shoulder: 275°–315°** (gravity-compensated PID control with filtered encoder cutoffs), and **Gripper: 45°–90°** (servo on pin 4, with 90° open and 45° closed presets); the elbow remains mechanically fixed and unpowered in this configuration.
+- `docs/` — Final project report (PDF) and presentation slides (PPTX).
 
 ## Demonstration Videos
-- **YouTube Playlist:** https://www.youtube.com/playlist?list=PLaq8SJXE11Ow
+**YouTube Playlist:** https://www.youtube.com/playlist?list=PLaq8SJXE11Ow
