@@ -1,4 +1,4 @@
-# Robotic Arm Control (Arduino Mega & MIT App Inventor)
+# Robotic Arm PID Control
 
 Robotic arm control project, including the final non-blocking Arduino Mega firmware, auxiliary calibration/PID scripts, the MIT App Inventor Android project, CAD models, and reference media.
 
